@@ -1,0 +1,51 @@
+lzc-sdk-version: "0.1"
+name: tillywork
+package: xyz.mxue.tillywork
+version: 0.0.1
+description: 开源工作管理解决方案。在一个地方管理您的冲刺、项目和销售渠道
+homepage: https://github.com/tillywork/tillywork
+author: tillywork
+application:
+  subdomain: tillywork
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://tillywork.xyz.mxue.tillywork.lzcapp:80/
+    - /vi=http://tillywork.xyz.mxue.tillywork.lzcapp:3000/v1
+services:
+  tillywork:
+    image: registry.lazycat.cloud/mxuexxmy/tillywork/tillywork:c7de63fefbe58d4d
+    environment:
+      - TW_DB_NAME=tillywork
+      - TW_DB_HOST=db
+      - TW_DB_PORT=5432
+      - TW_DB_USERNAME=postgres
+      - TW_DB_PASSWORD=12345678
+      - TW_DB_ENABLE_SSL=false
+      - TW_SECRET_KEY=tillywork
+      - TW_ENABLE_QUERY_LOGGING=false
+      - TW_ENABLE_REQ_BODY_LOGGING=false
+      - TW_MAIL_ENABLE=false
+      - TW_REDIS_HOST=redis
+      - TW_REDIS_PORT=6379
+      - TW_FILE_STORAGE_TYPE=local
+      - TW_VITE_API_URL=http://localhost:3000/v1
+    command: /start.sh
+    depends_on:
+      - db
+      - redis
+    binds:
+      - /lzcapp/var/uploads:/app/uploads
+  db:
+    image: registry.lazycat.cloud/mxuexxmy/library/postgres:aee00675422eba5d
+    environment:
+      - POSTGRES_DB=tillywork
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=12345678
+    binds:
+      - /lzcapp/var/data:/var/lib/postgresql/data
+  redis:
+    image: registry.lazycat.cloud/mxuexxmy/library/redis:015185fd65809335

@@ -1,0 +1,50 @@
+{
+  "name": "tillywork",
+  "package": "xyz.mxue.tillywork",
+  "description": "开源工作管理解决方案。在一个地方管理您的冲刺、项目和销售渠道",
+  "homepage": "https://github.com/tillywork/tillywork",
+  "author": "tillywork",
+  "app_features": [],
+  "subdomain": "tillywork",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "tillywork_80_80": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    },
+    "tillywork_3000_3000": {
+      "use": true,
+      "type": "http",
+      "path": "/vi",
+      "targetPath": "/v1"
+    }
+  },
+  "image_tillywork_tillywork_latest": {
+    "originalImage": "tillywork/tillywork:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/tillywork/tillywork:c7de63fefbe58d4d",
+    "timestamp": "2025-04-06T05:54:52.790Z"
+  },
+  "tillywork_volume_tillywork_/app/uploads_action": "emptyDir",
+  "tillywork_volume_/app/uploads_location": "app_data",
+  "image_postgres_16.3-bullseye": {
+    "originalImage": "postgres:16.3-bullseye",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/postgres:aee00675422eba5d",
+    "timestamp": "2025-04-06T05:55:40.504Z"
+  },
+  "db_volume_tillywork_/var/lib/postgresql/data_action": "emptyDir",
+  "db_volume_/var/lib/postgresql/data_location": "app_data",
+  "image_redis_7.2.5-alpine": {
+    "originalImage": "redis:7.2.5-alpine",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/redis:015185fd65809335",
+    "timestamp": "2025-04-06T05:56:13.888Z"
+  }
+}
